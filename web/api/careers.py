@@ -6,7 +6,8 @@ PATCH  /api/careers?id=...     admin:  set status / notes
 DELETE /api/careers?id=...     admin:  delete an application
 
 Storage is Upstash Redis over its REST API (the env vars Vercel adds when the
-database is connected). Admin calls need `Authorization: Bearer $CAREERS_ADMIN_KEY`.
+database is connected). If CAREERS_ADMIN_KEY is set, admin calls need
+`Authorization: Bearer $CAREERS_ADMIN_KEY`; if it is not set, admin is open.
 """
 
 import hmac
@@ -117,9 +118,11 @@ class handler(BaseHTTPRequestHandler):
 
     def _is_admin(self) -> bool:
         key = os.environ.get("CAREERS_ADMIN_KEY", "")
+        if not key:  # no password set: admin is open (owner's choice)
+            return True
         auth = self.headers.get("Authorization", "")
         given = auth[7:] if auth.startswith("Bearer ") else ""
-        return bool(key) and hmac.compare_digest(given.encode(), key.encode())
+        return hmac.compare_digest(given.encode(), key.encode())
 
     def _ip(self) -> str:
         fwd = self.headers.get("x-forwarded-for", "")

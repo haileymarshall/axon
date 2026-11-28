@@ -41,7 +41,7 @@
   <div class="kicker">Admin</div>
   <h2>Applications</h2>
 
-  <form id="login" class="row" style="max-width:520px">
+  <form id="login" class="row" style="max-width:520px" hidden>
     <input id="key" type="password" placeholder="Admin password" autocomplete="current-password">
     <button class="btn" type="submit">Open</button>
   </form>
@@ -89,14 +89,14 @@ async function load() {
   try {
     APPS = (await api("GET")).apps;
     sessionStorage.setItem("axon-careers-key", KEY);
-    $("login").hidden = true; $("panel").hidden = false; $("logout").hidden = false; note("");
+    $("login").hidden = true; $("panel").hidden = false; $("logout").hidden = !KEY; note("");
     const roles = [...new Set(APPS.map(a => a.role))].sort();
     const cur = $("f-role").value;
     $("f-role").replaceChildren(el("option", { value: "", textContent: "All roles" }), ...roles.map(r => el("option", { value: r, textContent: r })));
     $("f-role").value = roles.includes(cur) ? cur : "";
     render();
   } catch (e) {
-    if (e.status === 401) { sessionStorage.removeItem("axon-careers-key"); $("login").hidden = false; $("panel").hidden = true; note("Wrong password."); }
+    if (e.status === 401) { sessionStorage.removeItem("axon-careers-key"); $("login").hidden = false; $("panel").hidden = true; note(KEY ? "Wrong password." : ""); }
     else note("Couldn't load applications: " + e.message);
   }
 }
@@ -155,7 +155,7 @@ $("reload").onclick = load;
 $("csv").onclick = csv;
 ["f-role", "f-status"].forEach(id => $(id).onchange = render);
 $("f-q").oninput = render;
-if (KEY) load();
+load();
 </script>
 </body>
 </html>
