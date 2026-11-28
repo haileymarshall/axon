@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Applications · Axon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/b/style.css">
+<style>
+  [hidden] { display: none !important; }
+  .page { padding-top: 120px; }
+  .bar2 { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 18px 0; }
+  .bar2 select, .bar2 input { width: auto; min-width: 180px; }
+  .counts { font: 600 12px var(--mono); color: var(--dim); letter-spacing: .06em; }
+  .app { border: 1px solid var(--line); background: var(--fill); margin-top: -1px; }
+  .app summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.3fr 1.4fr .8fr .9fr .7fr; gap: 12px; padding: 14px 18px; align-items: center; }
+  .app summary::-webkit-details-marker { display: none; }
+  .app summary b { font: 400 20px var(--display); }
+  .app summary .m { font: 500 12px var(--mono); color: var(--dim); }
+  .st { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line2); padding: 3px 8px; justify-self: start; }
+  .st.shortlist, .st.hired { background: var(--ink); color: var(--bg); }
+  .st.rejected { opacity: .55; }
+  .body { padding: 4px 18px 18px; border-top: 1px solid var(--line); }
+  .kv { display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; margin-top: 14px; font-size: 14px; }
+  .kv dt { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding-top: 3px; }
+  .kv dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .kv a { color: var(--ink); }
+  @media (max-width: 760px) { .app summary { grid-template-columns: 1fr 1fr; } .kv { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <nav><a href="/careers">Careers page</a></nav>
+  <a class="brand" href="/">Axon<small>applications</small></a>
+  <div class="right"><button class="btn ghost top-cta" id="logout" hidden>Lock</button></div>
+</header>
+
+<main class="page wrap">
+  <div class="kicker">Admin</div>
+  <h2>Applications</h2>
+
+  <form id="login" class="row" style="max-width:520px">
+    <input id="key" type="password" placeholder="Admin password" autocomplete="current-password">
+    <button class="btn" type="submit">Open</button>
+  </form>
+  <div id="msg"></div>
+
+  <div id="panel" hidden>
+    <div class="bar2">
+      <select id="f-role"><option value="">All roles</option></select>
+      <select id="f-status"><option value="">All statuses</option><option>new</option><option>shortlist</option><option>contacted</option><option>rejected</option><option>hired</option></select>
+      <input id="f-q" placeholder="Search name, skills, email…">
+      <button class="btn ghost" id="csv" type="button">Export CSV</button>
+      <button class="btn ghost" id="reload" type="button">Refresh</button>
+      <span class="counts" id="counts"></span>
+    </div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<script>
+const FIELDS = [
+  ["email", "Email"], ["location", "Location / timezone"], ["role", "Role"], ["other_roles", "Other roles"],
+  ["experience", "Experience (years)"], ["availability", "Availability"], ["start", "Earliest start"], ["skills", "Skills"],
+  ["link_main", "Work link"], ["link_github", "GitHub"], ["link_social", "LinkedIn / X"],
+  ["pay_type", "Pay preference"], ["pay_expectation", "Expected pay"], ["why", "Why Axon"], ["proud", "Proud of"],
+  ["heard_from", "Heard from"],
+];
+const STATUSES = ["new", "shortlist", "contacted", "rejected", "hired"];
+let KEY = sessionStorage.getItem("axon-careers-key") || "";
+let APPS = [];
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const when = ts => new Date(ts * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+async function api(method, qs = "", body) {
+  const r = await fetch("/api/careers" + qs, { method, headers: { Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || r.status), { status: r.status });
+  return j;
+}
+
+function note(text, warn = true) { $("msg").replaceChildren(text ? el("div", { className: "notice" + (warn ? " warn" : ""), textContent: text }) : ""); }
+
+async function load() {
+  try {
+    APPS = (await api("GET")).apps;
+    sessionStorage.setItem("axon-careers-key", KEY);
+    $("login").hidden = true; $("panel").hidden = false; $("logout").hidden = false; note("");
+    const roles = [...new Set(APPS.map(a => a.role))].sort();
+    const cur = $("f-role").value;
+    $("f-role").replaceChildren(el("option", { value: "", textContent: "All roles" }), ...roles.map(r => el("option", { value: r, textContent: r })));
+    $("f-role").value = roles.includes(cur) ? cur : "";
+    render();
+  } catch (e) {
+    if (e.status === 401) { sessionStorage.removeItem("axon-careers-key"); $("login").hidden = false; $("panel").hidden = true; note("Wrong password."); }
+    else note("Couldn't load applications: " + e.message);
+  }
+}
+
+function filtered() {
+  const role = $("f-role").value, st = $("f-status").value, q = $("f-q").value.toLowerCase();
+  return APPS.filter(a => (!role || a.role === role) && (!st || a.status === st) &&
+    (!q || [a.name, a.email, a.skills, a.location, a.why, a.other_roles].join(" ").toLowerCase().includes(q)));
+}
+
+function link(v) { return /^https?:\/\//i.test(v) ? el("a", { href: v, target: "_blank", rel: "noopener noreferrer", textContent: v }) : v; }
+
+function render() {
+  const list = filtered();
+  const byStatus = STATUSES.map(s => `${APPS.filter(a => a.status === s).length} ${s}`).join(" · ");
+  $("counts").textContent = `${list.length} shown of ${APPS.length} · ${byStatus}`;
+  $("list").replaceChildren(...(list.length ? list.map(row) : [el("p", { className: "muted", textContent: APPS.length ? "No applications match." : "No applications yet." })]));
+}
+
+function row(a) {
+  const st = el("span", { className: "st " + a.status, textContent: a.status });
+  const sum = el("summary", {}, el("b", { textContent: a.name }), el("span", { className: "m", textContent: a.role }),
+    el("span", { className: "m", textContent: a.experience + " yrs · " + a.availability }), el("span", { className: "m", textContent: when(a.ts) }), st);
+  const kv = el("dl", { className: "kv" });
+  for (const [k, label] of FIELDS) if (a[k]) kv.append(el("dt", { textContent: label }), el("dd", {}, k.startsWith("link") || k === "email" ? (k === "email" ? el("a", { href: "mailto:" + a.email, textContent: a.email }) : link(a[k])) : a[k]));
+  const status = el("select", { style: "width:auto" }, ...STATUSES.map(s => el("option", { value: s, textContent: s, selected: s === a.status })));
+  const notes = el("textarea", { value: a.notes || "", placeholder: "Private notes" });
+  const save = el("button", { className: "btn", type: "button", textContent: "Save" });
+  const del = el("button", { className: "btn ghost", type: "button", textContent: "Delete" });
+  save.onclick = async () => {
+    save.disabled = true;
+    try { Object.assign(a, (await api("PATCH", "?id=" + a.id, { status: status.value, notes: notes.value })).app); render(); }
+    catch (e) { alert("Save failed: " + e.message); } finally { save.disabled = false; }
+  };
+  del.onclick = async () => {
+    if (!confirm(`Delete ${a.name}'s application permanently?`)) return;
+    try { await api("DELETE", "?id=" + a.id); APPS = APPS.filter(x => x.id !== a.id); render(); } catch (e) { alert("Delete failed: " + e.message); }
+  };
+  const body = el("div", { className: "body" }, kv, el("label", { textContent: "Status and notes" }), notes,
+    el("div", { className: "row" }, status, save, del));
+  return el("details", { className: "app" }, sum, body);
+}
+
+function csv() {
+  const cols = ["ts", "name", ...FIELDS.map(f => f[0]), "status", "notes"];
+  const cell = v => { let s = String(v ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const lines = [cols.join(","), ...filtered().map(a => cols.map(c => cell(c === "ts" ? new Date(a.ts * 1000).toISOString() : a[c])).join(","))];
+  const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+  el("a", { href: url, download: `axon-applications-${new Date().toISOString().slice(0, 10)}.csv` }).click();
+  URL.revokeObjectURL(url);
+}
+
+$("login").onsubmit = e => { e.preventDefault(); KEY = $("key").value.trim(); load(); };
+$("logout").onclick = () => { sessionStorage.removeItem("axon-careers-key"); location.reload(); };
+$("reload").onclick = load;
+$("csv").onclick = csv;
+["f-role", "f-status"].forEach(id => $(id).onchange = render);
+$("f-q").oninput = render;
+if (KEY) load();
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers · Axon</title>
+<meta name="description" content="Join the team building Axon: private data trains niche AI models, and the people who own the data own the model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%231b3bff'/%3E%3Ccircle cx='12' cy='12' r='4' fill='none' stroke='%23f2f4ff' stroke-width='1.4'/%3E%3Cpath d='M9 10 4 6M9 14l-5 4M16 12h5' stroke='%23f2f4ff' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/b/style.css">
+<style>
+  [hidden] { display: none !important; }
+  .chead { padding: 150px 0 10px; }
+  .chead h1 { font: 300 clamp(52px, 7vw, 116px)/0.92 var(--display); letter-spacing: -.02em; margin: 0 0 22px; max-width: 980px; }
+  .chead .lead { font-size: 17px; max-width: 700px; }
+  .perks { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: 40px; }
+  .perks div { border: 1px solid var(--line); border-width: 0 1px 1px 0; padding: 20px 22px; background: var(--fill); }
+  .perks b { display: block; font: 400 22px/1.1 var(--display); margin-bottom: 6px; }
+  .perks span { color: var(--dim); font-size: 13.5px; }
+  .roles { grid-template-columns: repeat(2, 1fr); }
+  .role { display: flex; flex-direction: column; }
+  .role h3 { font-size: 32px; margin-top: 14px; }
+  .role p { color: var(--dim); margin: 6px 0 0; }
+  .role h4 { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 18px 0 6px; }
+  .role ul { margin: 0; padding-left: 18px; color: var(--dim); font-size: 14px; }
+  .role li { margin: 3px 0; }
+  .role .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .role .skills span { font: 500 11px var(--mono); border: 1px solid var(--line2); padding: 3px 7px; }
+  .role .btn { margin-top: auto; align-self: flex-start; }
+  .role .spacer { flex: 1; min-height: 22px; }
+  .roles.later .role h3 { font-size: 26px; }
+  .apply { max-width: 820px; }
+  .apply .split { gap: 0 16px; }
+  .apply .hint { font-size: 12.5px; color: var(--mute); margin-top: 6px; }
+  .apply .req::after { content: " *"; color: var(--ink); }
+  .apply .err { border-color: var(--warn) !important; }
+  .apply .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .apply fieldset { border: 0; padding: 0; margin: 34px 0 0; }
+  .apply legend { font: 400 26px var(--display); padding: 0; margin-bottom: 4px; }
+  .done { border: 1px solid var(--ink); padding: 28px; background: rgba(242, 244, 255, .08); }
+  .done h3 { font-size: 34px; }
+  .top nav a.on { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 960px) { .perks { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .roles { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .perks { grid-template-columns: 1fr; } .roles { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <nav>
+    <a href="/#/models">Models</a>
+    <a href="/#/contribute">Contribute</a>
+    <a href="/whitepaper">Whitepaper</a>
+    <a href="/careers" class="on">Careers</a>
+  </nav>
+  <a class="brand" href="/">Axon<small>co-owned AI</small></a>
+  <div class="right"><a class="btn top-cta" href="#apply">Apply</a></div>
+</header>
+
+<main>
+  <section class="chead">
+    <div class="wrap">
+      <div class="eyebrow">Careers · we're hiring</div>
+      <h1>Help build the AI that its data owners own.</h1>
+      <p class="lead">On Axon, people and small companies use their private data to train free open AI models into experts in one niche, without the data ever leaving their machine. The contributors co-own the model and get paid every time it's used. We've proven it works in three niches. Now we need the first team to take it to Solana and to real users.</p>
+      <div class="row"><a class="btn" href="#open">See open roles</a><a class="btn ghost" href="#apply">Apply now</a></div>
+      <div class="perks">
+        <div><b>Remote, anywhere</b><span>Work async from any timezone. We care about what you ship.</span></div>
+        <div><b>Pay you choose</b><span>Cash, tokens or a mix. Tell us what you want and we'll agree it with you.</span></div>
+        <div><b>Built in public</b><span>Every training run and result is published. Your work is visible from day one.</span></div>
+        <div><b>Early and small</b><span>You'll be one of the first people on the team and own a whole area.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="open">
+    <div class="wrap">
+      <div class="kicker">Open now</div>
+      <h2>Open roles</h2>
+      <p class="lead">We're hiring for these four now. If you fit more than one, pick your main role and list the others in the form.</p>
+      <div class="grid roles" id="roles-open"></div>
+    </div>
+  </section>
+
+  <section class="block" id="later">
+    <div class="wrap">
+      <div class="kicker">Coming next</div>
+      <h2>Register interest</h2>
+      <p class="lead">We'll hire for these soon. Apply now and you'll be first in line when they open.</p>
+      <div class="grid roles later" id="roles-later"></div>
+    </div>
+  </section>
+
+  <section class="block" id="apply">
+    <div class="wrap">
+      <div class="kicker">Apply</div>
+      <h2>Tell us about you</h2>
+      <p class="lead">It takes about 5 minutes. Fields marked * are required. We reply to everyone we shortlist.</p>
+
+      <form class="apply" id="form" novalidate>
+        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+        <fieldset>
+          <legend>About you</legend>
+          <div class="split">
+            <div><label class="req" for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="120"></div>
+            <div><label class="req" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200"></div>
+          </div>
+          <label class="req" for="location">Location and timezone</label>
+          <input id="location" name="location" placeholder="e.g. Lisbon, UTC+0" maxlength="120">
+        </fieldset>
+
+        <fieldset>
+          <legend>The role</legend>
+          <label class="req" for="role">Role you're applying for</label>
+          <select id="role" name="role"></select>
+          <label for="other_roles">Other roles you'd also do</label>
+          <input id="other_roles" name="other_roles" placeholder="optional" maxlength="300">
+          <div class="split">
+            <div><label class="req" for="experience">Years of relevant experience</label>
+              <select id="experience" name="experience"><option value="">Choose…</option><option>Under 1</option><option>1–3</option><option>3–5</option><option>5–10</option><option>10+</option></select></div>
+            <div><label class="req" for="availability">Availability</label>
+              <select id="availability" name="availability"><option value="">Choose…</option><option>Full-time</option><option>Part-time</option><option>Contract / freelance</option></select></div>
+          </div>
+          <label class="req" for="skills">Your main skills</label>
+          <input id="skills" name="skills" placeholder="e.g. PyTorch, LoRA fine-tuning, Rust, Anchor, partnerships in healthcare" maxlength="600">
+          <label for="start">Earliest start</label>
+          <select id="start" name="start"><option value="">Choose…</option><option>Immediately</option><option>Within 2 weeks</option><option>Within a month</option><option>Later</option></select>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your work</legend>
+          <label class="req" for="link_main">Best link to your work</label>
+          <input id="link_main" name="link_main" placeholder="https://… (portfolio, project, paper, deck, case study)" maxlength="300">
+          <div class="split">
+            <div><label for="link_github">GitHub</label><input id="link_github" name="link_github" placeholder="https://github.com/…" maxlength="300"></div>
+            <div><label for="link_social">LinkedIn or X</label><input id="link_social" name="link_social" placeholder="https://…" maxlength="300"></div>
+          </div>
+          <label for="proud">Something you built or did that you're proud of</label>
+          <textarea id="proud" name="proud" maxlength="3000" placeholder="What it was, your part in it, and what happened."></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pay and motivation</legend>
+          <div class="split">
+            <div><label class="req" for="pay_type">How you'd like to be paid</label>
+              <select id="pay_type" name="pay_type"><option value="">Choose…</option><option>Cash (stablecoin or fiat)</option><option>Mostly cash, some tokens</option><option>Mostly tokens, some cash</option><option>Tokens only</option><option>Open to discuss</option></select></div>
+            <div><label class="req" for="pay_expectation">Expected pay</label>
+              <input id="pay_expectation" name="pay_expectation" placeholder="e.g. $5,000 / month, or $60 / hour" maxlength="200"></div>
+          </div>
+          <label class="req" for="why">Why Axon, and why you?</label>
+          <textarea id="why" name="why" maxlength="3000" placeholder="A few honest sentences are enough."></textarea>
+          <label for="heard_from">How did you hear about us?</label>
+          <input id="heard_from" name="heard_from" placeholder="optional" maxlength="200">
+        </fieldset>
+
+        <label class="check"><input type="checkbox" id="consent"> I agree that Axon may store these details to review my application and contact me about roles. I can ask for them to be deleted at any time.</label>
+
+        <div class="row" style="margin-top:24px"><button class="btn" type="submit" id="submit">Send application</button></div>
+        <div id="msg"></div>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <div class="eyebrow">Received</div>
+        <h3>Thanks, your application is in.</h3>
+        <p class="muted">We read every one. If you're a fit, we'll email you within two weeks.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Axon · co-owned AI · <a href="/whitepaper">Whitepaper</a></span>
+  <span><a href="/">Back to the app</a></span>
+</footer>
+
+<script>
+const ROLES = [
+  { id: "ml-engineer", open: true, title: "ML Engineer (fine-tuning)",
+    sum: "Own the training and scoring at the heart of Axon.",
+    do: ["Fine-tune open models (Qwen and others) with small adapters (LoRA) on contributors' own machines",
+         "Design hidden tests that prove a trained model beats its base model",
+         "Measure each contributor's share fairly and catch people gaming it"],
+    skills: ["Python", "PyTorch", "PEFT / LoRA", "Evaluation", "Hugging Face"] },
+  { id: "data-partnerships", open: true, title: "Data Partnerships Lead",
+    sum: "Bring the first data owners to Axon. Without them, nobody trains a model.",
+    do: ["Find clinics, research labs, security teams and language communities with valuable private data",
+         "Turn interest into a trained model with real co-owners",
+         "Feed back what partners need into the product"],
+    skills: ["Business development", "Healthcare or research network", "Clear writing", "Crypto-native"] },
+  { id: "solana-engineer", open: true, title: "Solana Smart Contract Engineer",
+    sum: "Own the on-chain program that records who owns each model and splits every payment.",
+    do: ["Build and harden the Anchor program: models, training rounds, ownership and payouts",
+         "Take it from devnet to a safe mainnet launch, including audits",
+         "Work on token and payment flows with the rest of the team"],
+    skills: ["Rust", "Anchor", "Solana programs", "Security mindset", "Testing"] },
+  { id: "full-stack", open: true, title: "Full-Stack Engineer",
+    sum: "Build everything people touch: the site, the app and the contributor tools.",
+    do: ["Build the web app: models, earnings and wallet connect (Phantom, Solflare, Backpack)",
+         "Work on the Python backend and the contributor CLI",
+         "Make joining a model take minutes, not hours"],
+    skills: ["JavaScript / TypeScript", "Python", "Solana web3", "UI craft"] },
+  { id: "security-privacy", open: false, title: "Security & Privacy Engineer",
+    sum: "Secure hardware enclaves (TEEs such as Intel TDX), proving what code ran where, and audits of the whole system.",
+    skills: ["TEEs", "Remote attestation", "Cryptography", "Audits"] },
+  { id: "infra-devops", open: false, title: "Infrastructure / DevOps",
+    sum: "Run the GPU and TEE servers that serve trained models, plus CI and monitoring.",
+    skills: ["Docker", "GPU hosting", "CI/CD", "Linux"] },
+  { id: "community-devrel", open: false, title: "Community & Developer Relations",
+    sum: "Grow the contributor community, write docs and guides, and run X and Discord.",
+    skills: ["Community", "Technical writing", "X / Discord"] },
+  { id: "design-content", open: false, title: "Designer & Content",
+    sum: "Brand, product design, video and the story that explains Axon in one minute.",
+    skills: ["Product design", "Brand", "Motion / video"] },
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function card(r) {
+  return `<div class="card role">
+    <div class="tag ${r.open ? "live" : ""}">${r.open ? "Open" : "Register interest"}</div>
+    <h3>${esc(r.title)}</h3><p>${esc(r.sum)}</p>
+    ${r.do ? `<h4>You'll</h4><ul>${r.do.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+    <h4>${r.open ? "You have" : "Skills"}</h4><div class="skills">${r.skills.map(s => `<span>${esc(s)}</span>`).join("")}</div>
+    <div class="spacer"></div>
+    <a class="btn ${r.open ? "" : "ghost"}" href="#apply" data-role="${r.id}">${r.open ? "Apply" : "Register interest"}</a>
+  </div>`;
+}
+document.getElementById("roles-open").innerHTML = ROLES.filter(r => r.open).map(card).join("");
+document.getElementById("roles-later").innerHTML = ROLES.filter(r => !r.open).map(card).join("");
+
+const sel = document.getElementById("role");
+sel.innerHTML = `<option value="">Choose…</option>
+  <optgroup label="Open now">${ROLES.filter(r => r.open).map(r => `<option value="${r.title}">${esc(r.title)}</option>`).join("")}</optgroup>
+  <optgroup label="Register interest">${ROLES.filter(r => !r.open).map(r => `<option value="${r.title}">${esc(r.title)}</option>`).join("")}</optgroup>
+  <option value="Something else">Something else</option>`;
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-role]");
+  if (a) sel.value = ROLES.find(r => r.id === a.dataset.role).title;
+});
+const pre = new URLSearchParams(location.search).get("role");
+if (pre && ROLES.find(r => r.id === pre)) sel.value = ROLES.find(r => r.id === pre).title;
+
+const form = document.getElementById("form");
+const msg = document.getElementById("msg");
+const LABELS = { name: "name", email: "email", location: "location", role: "role", skills: "skills", experience: "experience",
+  link_main: "link to your work", link_github: "GitHub link", link_social: "LinkedIn/X link", availability: "availability",
+  pay_expectation: "expected pay", pay_type: "how you'd like to be paid", why: "why Axon", consent: "consent box" };
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  form.querySelectorAll(".err").forEach(el => el.classList.remove("err"));
+  const data = Object.fromEntries(new FormData(form));
+  data.consent = document.getElementById("consent").checked;
+  const btn = document.getElementById("submit");
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Sending';
+  msg.innerHTML = "";
+  try {
+    const r = await fetch("/api/careers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) {
+      form.hidden = true;
+      document.getElementById("done").hidden = false;
+      document.getElementById("done").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (j.fields) {
+      j.fields.forEach(f => (f === "consent" ? document.getElementById("consent").parentElement : document.getElementById(f))?.classList.add("err"));
+      msg.innerHTML = `<div class="notice warn">Please check: ${j.fields.map(f => esc(LABELS[f] || f)).join(", ")}.</div>`;
+      document.getElementById(j.fields[0])?.focus();
+    } else {
+      msg.innerHTML = `<div class="notice warn">${esc(j.error || "Something went wrong. Please try again.")}</div>`;
+    }
+  } catch {
+    msg.innerHTML = `<div class="notice warn">Couldn't reach the server. Check your connection and try again.</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "Send application";
+  }
+});
+</script>
+</body>
+</html>

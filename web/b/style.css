@@ -247,3 +247,11 @@ a.card .tag:not(.live) { color: var(--mute); }
   .top nav a { font-size: 12px; letter-spacing: .06em; }
   .top nav a[href="/whitepaper"] { display: none; }
 }
+
+/* Careers link: visible at every width, including phones */
+.top nav a[href="/careers"]::before { content: "\25CF  "; font-size: 9px; vertical-align: 2px; }
+@media (max-width: 760px) {
+  .top nav { display: flex; grid-column: 1 / -1; grid-row: 2; justify-self: start; margin-top: 8px; }
+  .top nav a:not([href="/careers"]) { display: none; }
+  .top nav a[href="/careers"] { font-size: 12px; letter-spacing: .1em; }
+}
